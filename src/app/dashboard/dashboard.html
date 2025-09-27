@@ -1,0 +1,115 @@
+<body>
+    <app-aside-bar></app-aside-bar>
+  <div class="main-content">
+    <main class="main">
+      <section class="opciones">
+        <h3 class="question">Bienvenido a FaceTax</h3>
+        <mat-form-field class="example-full-width">
+          <mat-label>¿Que estas pensando?</mat-label>
+          <textarea matInput placeholder="Ej: Hola gente de FaceTax!"></textarea>
+        </mat-form-field>
+        <mat-button-toggle-group name="fontStyle" aria-label="Font Style">
+        <mat-button-toggle value="bold">Foto</mat-button-toggle>
+        <mat-button-toggle value="italic">Video</mat-button-toggle>
+        <mat-button-toggle value="underline">Nota</mat-button-toggle>
+        </mat-button-toggle-group>
+      </section>
+    </main>
+
+    <section class="tabs">
+      <mat-tab-group>
+        <mat-tab label="Novedades">
+          <mat-card class="example-card" appearance="outlined">
+            <mat-card-header>
+              <div mat-card-avatar class="example-header-image"></div>
+              <mat-card-title>Juan Alejandro</mat-card-title>
+              <mat-card-subtitle>Taxi en venta</mat-card-subtitle>
+            </mat-card-header>
+
+            <img mat-card-image src="https://www.las2orillas.co/wp-content/uploads/2016/04/spark.jpg" alt="Taxi en venta">
+
+            <mat-card-content>
+              <p>
+                Es un chevrolet spark 2010, con 100.000 km, en perfecto estado, con aire acondicionado,
+                calefacción, radio, bocinas, etc.
+              </p>
+            </mat-card-content>
+
+            <mat-card-actions>
+              <button mat-icon-button color="warn" (click)="likeCount1 = likeCount1 + 1">
+                <mat-icon>favorite</mat-icon>
+              </button>
+              <span>{{ likeCount1 }}</span>
+               <div class="comment-input">
+              <mat-form-field appearance="outline" style="width: 100%; margin-top: 10px;">
+                <mat-label>Escribe un comentario...</mat-label>
+                <input matInput #commentInput1 placeholder="Escribe algo...">
+                <button mat-icon-button matSuffix (click)="addComment(1, commentInput1)">
+                  <mat-icon>send</mat-icon>
+                </button>
+    </mat-form-field>
+  </div>
+
+    <div class="comments-list" *ngIf="getComments(1).length > 0">
+      <div class="comment-item" *ngFor="let comment of getComments(1)">
+        <strong>Usuario:</strong> {{ comment }}
+      </div>
+    </div>
+            </mat-card-actions>
+          </mat-card>
+
+          <mat-card class="example-card" appearance="outlined" style="margin-top:1rem;">
+            <mat-card-header>
+              <div mat-card-avatar class="example-header-image"></div>
+              <mat-card-title>Hugo Peña</mat-card-title>
+              <mat-card-subtitle>Oferta de trabajo</mat-card-subtitle>
+            </mat-card-header>
+
+            <img mat-card-image src="https://media.cnn.com/api/v1/images/stellar/prod/cnne-1151925-efectos-en-ee-uu-del-paro-de-camioneros-en-canada.jpg?c=original" alt="Gremio camiones">
+
+            <mat-card-content>
+              <p>
+                Te invitamos a ser parte de nuestro equipo de trabajo, ofrecemos un salario competitivo y beneficios adicionales.
+              </p>
+            </mat-card-content>
+
+            <mat-card-actions>
+              <button mat-icon-button color="warn" (click)="likeCount2 = likeCount2 + 1">
+                <mat-icon>favorite</mat-icon>
+              </button>
+              <span>{{ likeCount2 }}</span>
+              <button mat-icon-button color="primary">
+                <mat-icon>chat_bubble_outline</mat-icon>
+              </button>
+            </mat-card-actions>
+          </mat-card>
+        </mat-tab>
+
+        <mat-tab label="Tus publicaciones">
+          <mat-card class="example-card" appearance="outlined">
+            <mat-card-header>
+              <div mat-card-avatar class="example-header-image"></div>
+              <mat-card-title>Matias Sandoval</mat-card-title>
+              <mat-card-subtitle>Accidente en la Av.Centenario</mat-card-subtitle>
+            </mat-card-header>
+
+            <img mat-card-image src="https://plataforma.bucaramanga.upb.edu.co/images/2025/CONTRAPORTADA_ACC_TUNJA.png" alt="Accidente">
+
+            <mat-card-content>
+              <p>
+                El dia de hoy alas 12:30 de la tarde se presento un accidente en la Av. Centenario,donde un bus de la empresa "Coontrasegua" con un vehiculo de color blanco. El accidente dejo como resultado a 2 personas lesionadas.
+              </p>
+            </mat-card-content>
+
+            <mat-card-actions>
+              <button mat-icon-button color="warn" (click)="likeCount3 = likeCount3 + 1">
+                <mat-icon>favorite</mat-icon>
+              </button>
+              <span>{{ likeCount3 }}</span>
+            </mat-card-actions>
+          </mat-card>
+        </mat-tab>
+      </mat-tab-group>
+    </section>
+  </div>
+</body>
